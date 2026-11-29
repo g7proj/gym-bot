@@ -278,6 +278,37 @@ describe('CalendarView', () => {
     expect(onSelectDate).toHaveBeenCalledWith('2026-06-01');
   });
 
+  test('shows how many people are waiting when a lesson is full', () => {
+    const fullDays = [
+      {
+        date: '2026-05-20',
+        items: [
+          { idLesson: 601, idService: 10, date: '2026-05-20', startTime: '18:00', endTime: '19:00', service: 'PILATES', availablePlaces: -3, isUserPresent: false, waitingListPosition: 0 },
+          { idLesson: 602, idService: 11, date: '2026-05-20', startTime: '19:00', endTime: '20:00', service: 'YOGA', availablePlaces: 0, isUserPresent: false, waitingListPosition: 0 },
+        ],
+      },
+    ];
+
+    act(() => {
+      root.render(
+        <CalendarView
+          days={fullDays}
+          meta={{ startDate: '2026-05-01', endDate: '2026-05-31' }}
+          myBookings={[]}
+          selectedDate="2026-05-20"
+          onSelectDate={vi.fn()}
+          onRefresh={vi.fn()}
+          onBook={vi.fn()}
+          onCancel={vi.fn()}
+        />,
+      );
+    });
+
+    expect(container.textContent).toContain('Full · 3 waiting');
+    expect(container.textContent).toContain('Full');
+    expect(container.textContent.match(/waiting/g)).toHaveLength(1);
+  });
+
   test('renders disabled Closed button when lesson has isLocked = 1', () => {
     const onBook = vi.fn();
     const lockedDays = [

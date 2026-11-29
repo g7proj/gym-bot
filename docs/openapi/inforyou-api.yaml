@@ -125,6 +125,9 @@ components:
           example: CORSI FIT
         AvailablePlaces:
           type: integer
+          description: >
+            Free seats when positive. `0` means the lesson is full with an empty waiting list.
+            A negative value means the lesson is overbooked: `-N` means N people are on the waiting list.
         IsUserPresent:
           type: integer
           description: 1 if booked, 0 otherwise

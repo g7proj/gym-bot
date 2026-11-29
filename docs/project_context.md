@@ -30,8 +30,13 @@ Multi-user gym class booking automation system built on a unified TypeScript/Jav
 - Evaluates the 20-day booking window (`today` .. `today + 19` in `Europe/Rome`) and matches exact course name + `HH:MM:SS` start time on `today + 19`.
 - Skips lessons where `IsUserPresent == 1` or `UserPositionWaitingList > 0`.
 - Marks the lock `failed` (5-minute retry TTL) if any booking fails or throws; marks `completed` otherwise.
+- On failure, sends at most one Telegram error alert per user per day to users who linked the bot (`telegram_connections`); alerts are best-effort and never sent in `dryRun`.
+
+## Portal Data Conventions
+
+- `AvailablePlaces > 0`: free seats. `AvailablePlaces == 0`: full, empty waiting list. `AvailablePlaces < 0`: overbooked, where `-N` means N people are on the waiting list. The calendar UI shows this as `Full · N waiting`.
 
 ## Future Ideas
 
-- Opt-in per-user automatic waitlist enrollment (`AddWait`) in `gym-auto-book` when `AvailablePlaces == 0`.
-- Optional Telegram/email notifications on automated booking completion or failure.
+- Opt-in per-user automatic waitlist enrollment (`AddWait`) in `gym-auto-book` when `AvailablePlaces <= 0`.
+- Optional email notifications on automated booking completion.
