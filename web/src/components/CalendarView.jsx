@@ -371,6 +371,13 @@ export default function CalendarView({
               const isWaitlisted = wlPos > 0;
               const isLocked = Number(item.isLocked ?? 0) === 1;
               const seats = Number(item.availablePlaces ?? 0);
+              // The portal reports overbooked lessons as negative AvailablePlaces (-N = N people waiting).
+              const waitingCount = seats < 0 ? Math.abs(seats) : 0;
+              const seatsLabel = seats > 0
+                ? `${seats} seats`
+                : waitingCount > 0
+                  ? `Full · ${waitingCount} waiting`
+                  : 'Full';
 
               const accentBar = isBooked
                 ? 'bg-emerald-500'
@@ -398,7 +405,7 @@ export default function CalendarView({
                         {item.service}
                       </div>
                       <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-                        <span>{seats > 0 ? `${seats} seats` : 'Full'}</span>
+                        <span>{seatsLabel}</span>
                       </div>
                     </div>
                   </div>
